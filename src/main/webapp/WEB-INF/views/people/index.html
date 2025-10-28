@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Все люди</title>
+</head>
+<body>
+
+<div th:each="person : ${people}">   <!-- th:each аналог for each проходит по колекции person - переменная, любое имя, ${people} - коллекция -->
+<a th:href="@{/people/{id}(id=${person.getId()})}"
+   th:text="${person.getName() + ', '+person.getAge()}">user</a>  <!-- имя вствится вместо user само -->
+</div>
+
+<br/>
+<hr/>
+<a href="/people/new">Create new person</a>
+
+</body>
+</html>
